@@ -1,0 +1,8 @@
+<div class="admin">
+  <label>
+    API delay (ms)
+    <input type="number" [(ngModel)]="delay" />
+  </label>
+  <button (click)="refresh()" [disabled]="loading">Fetch with delay</button>
+  <div *ngIf="message">{{ message }}</div>
+</div>

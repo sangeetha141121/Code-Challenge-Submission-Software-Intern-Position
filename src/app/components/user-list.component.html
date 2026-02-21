@@ -1,0 +1,40 @@
+<div class="user-list">
+  <div *ngIf="loading">Loading records…</div>
+  <table *ngIf="!loading && users.length">
+    <thead>
+      <tr>
+        <th>User ID</th>
+        <th>Name</th>
+        <th>Role</th>
+        <th *ngIf="canEdit()">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.userId }}</td>
+        <td>
+          <span *ngIf="editingUserId !== (u._id || u.id)">{{ u.name }}</span>
+          <input *ngIf="editingUserId === (u._id || u.id)" [(ngModel)]="editModel.name" />
+        </td>
+        <td>
+          <span *ngIf="editingUserId !== (u._id || u.id)">{{ u.role }}</span>
+          <select *ngIf="editingUserId === (u._id || u.id)" [(ngModel)]="editModel.role">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+        </td>
+        <td *ngIf="canEdit()">
+          <ng-container *ngIf="editingUserId !== (u._id || u.id)">
+            <button class="btn-edit" (click)="editUser(u)">Edit</button>
+            <button class="btn-delete" (click)="deleteUser(u)">Delete</button>
+          </ng-container>
+          <ng-container *ngIf="editingUserId === (u._id || u.id)">
+            <button class="btn-save" (click)="saveEdit(u)">Save</button>
+            <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && !users.length">No records.</div>
+</div>

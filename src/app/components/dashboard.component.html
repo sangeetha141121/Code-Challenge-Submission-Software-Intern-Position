@@ -1,0 +1,18 @@
+<div class="dashboard">
+  <h2>Welcome {{ user?.userId || 'Guest' }}</h2>
+
+  <section>
+    <h3>Your details</h3>
+    <pre>{{ user | json }}</pre>
+  </section>
+
+  <section>
+    <h3>Records</h3>
+    <app-user-list></app-user-list>
+  </section>
+
+  <section *ngIf="user?.role === 'admin'">
+    <h3>Admin</h3>
+    <app-admin></app-admin>
+  </section>
+</div>

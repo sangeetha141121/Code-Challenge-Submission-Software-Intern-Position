@@ -1,0 +1,28 @@
+<div class="login">
+  <h2>Login</h2>
+  <form (ngSubmit)="submit()">
+    <label>
+      User ID
+      <input name="userId" [(ngModel)]="userId" required />
+    </label>
+
+    <label>
+      Password
+      <input name="password" type="password" [(ngModel)]="password" required />
+    </label>
+
+    <label>
+      Role
+      <select name="role" [(ngModel)]="role">
+        <option value="user">General User</option>
+        <option value="admin">Admin</option>
+      </select>
+    </label>
+
+    <div class="actions">
+      <button type="submit" [disabled]="loading">Login</button>
+    </div>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </form>
+</div>

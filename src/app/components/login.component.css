@@ -1,0 +1,5 @@
+.login { max-width: 420px; padding: 12px; }
+label { display: block; margin-bottom: 8px; }
+input, select { width: 100%; padding: 6px; margin-top: 4px; }
+.actions { margin-top: 12px; }
+.error { color: darkred; margin-top: 8px; }

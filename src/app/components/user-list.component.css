@@ -1,0 +1,9 @@
+.user-list table { width: 100%; border-collapse: collapse; }
+.user-list th, .user-list td { border: 1px solid #ddd; padding: 6px; }
+.user-list th { background: #f3f3f3; }
+
+.user-list button { margin-right: 6px; padding: 4px 8px; }
+.btn-delete { background: #ffdddd; border: 1px solid #d33; }
+.btn-edit { background: #eef; border: 1px solid #66a; }
+.btn-save { background: #dfd; border: 1px solid #3a3; }
+.btn-cancel { background: #fff4cc; border: 1px solid #cc9; }
